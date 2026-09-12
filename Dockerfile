@@ -20,5 +20,8 @@ COPY --from=builder /app/target/*.jar app.jar
 # Expose the port your application runs on
 EXPOSE 8081
 
+# Default environment variables for Docker
+ENV DB_URL=jdbc:postgresql://host.docker.internal:5432/mediguardian
+
 # Run the application
 ENTRYPOINT ["java", "-jar", "app.jar"]
