@@ -2,13 +2,14 @@ version: '3.8'
 
 services:
   backend-app:
+    # Build locally, but tag it with your Docker Hub username so we can push it
     build: .
+    image: mrtripathi/mediguardian-app:latest
     container_name: mediguardian-app
     ports:
       - "8081:8081"
     environment:
       - DB_URL=jdbc:postgresql://postgres-db:5432/mediguardian
-      # We use ${VAR:-default} syntax. It uses the secure variable if provided, otherwise falls back to local defaults.
       - DB_USERNAME=${DB_USER:-postgres}
       - DB_PASSWORD=${DB_PASSWORD:-root}
     depends_on:
